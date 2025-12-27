@@ -41,4 +41,25 @@ class Product extends Model
     {
         return self::where('user_id', '!=', $userId)->with('user')->get();
     }
+
+    // いいね機能
+    public function likes()
+    {
+        return $this->hasMany(Like::class);
+    }
+
+    // ログインユーザーがいいね済みか判定
+    public function likedBy($user)
+    {
+        if (!$user) return false;
+        return $this->likes()->where('user_id', $user->id)->exists();
+    }
+    
+
+    // 会社名
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
 }

@@ -13,4 +13,10 @@ class Sale extends Model
     {
         return $this->belongsTo(Product::class);
     }//Laravelがテーブル名を sales と自動的に解釈
+
+    protected $fillable = [
+        'user_id',
+        'product_id',
+        'quantity',
+    ];
 }

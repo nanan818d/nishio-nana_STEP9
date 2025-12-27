@@ -21,6 +21,7 @@
             <p>説明: {{ $product->description }}</p>
             @if($product->img_path)
             <img src="{{ asset('storage/' . $product->img_path) }}" alt="{{ $product->product_name }}" class="img-fluid">
+
             @endif
             <p>金額: ¥{{ $product->price }}</p>
 

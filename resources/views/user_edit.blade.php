@@ -2,26 +2,35 @@
 
 @section('content')
 
-{{--  成功メッセージの表示 --}}
-    @if (session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
-
-{{-- フォーム開始 --}}
-    <h1>アカウント編集</h1>
+<div class="container mt-4">
+    <h1>アカウント情報編集</h1>
     <form method="POST" action="{{ route('user_update') }}">
         @csrf
+        @method('PUT')
         <!-- ユーザー情報フォーム -->
-        <label>名前</label>
-        <input type="text" name="name" value="{{ $user->name }}">
+        <div class="mb-3">
+        <label class="form-label">ユーザー名</label>
+        <input type="text" name="name" class="form-control" value="{{ $user->name }}">
+        </div>
 
-        <label>メール</label>
-        <input type="email" name="email" value="{{ $user->email }}">
+        <div class="mb-3">
+        <label class="form-label">Eメール</label>
+        <input type="email" name="email" class="form-control" value="{{ $user->email }}">
+        </div>
+
+        <div class="mb-3">
+        <label class="form-label">名前</label>
+        <input type="text" name="name_kanji" class="form-control" value="{{ $user->name_kanji }}">
+        </div>
+
+        <div class="mb-3">
+        <label class="form-label">カナ</label>
+        <input type="text" name="name_kana" class="form-control" value="{{ $user->name_kana }}">
+        </div>
 
         <!-- 送信ボタン -->
-        <button type="submit">更新</button>
+        <a href="{{ route('mypage') }}" class="btn btn-secondary">戻る</a>
+        <button type="submit" class="btn btn-primary">更新</button>
     </form>
-
+</div>
 @endsection

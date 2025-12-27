@@ -2,25 +2,46 @@
 
 @section('content')
 
-<div class="container">
         <h1>マイページ</h1>
 
-        <div class="d-flex mb-3">
-            <a href="{{ route('user_edit') }}" class="ms-auto">アカウント編集</a>
-            <span class="white-space-nowrap">ユーザー名: {{ Auth::user()->name }}</span>
-            <span class="white-space-nowrap">Eメール: {{ Auth::user()->email }}</span>
+        <div class="row mb-2">
+            <div class="col-12 text-start">
+                <a href="{{ route('user_edit') }}" class="btn btn-primary btn-sm">
+                    アカウント編集
+                </a>
+            </div>
+        </div>
+        
+        <div class="row mb-2">
+            <div class="col-6 text-start">
+                <span>ユーザー名：{{ Auth::user()->name }}</span>
+            </div>
+            <div class="col-6 text-center">
+                <span>名前：{{ Auth::user()->name_kanji }}</span>
+            </div>
         </div>
 
-        <div class="d-flex mb-3">
-            <span class="white-space-nowrap">名前: {{ Auth::user()->name_kanji }}</span>
-            <span class="white-space-nowrap">カナ: {{ Auth::user()->name_kana }}</span>
+
+        <div class="row mb-3">
+            <div class="col-6 text-start">
+                <span>Eメール：{{ Auth::user()->email }}</span>
+            </div>
+            <div class="col-6 text-center">
+                <span>カナ：{{ Auth::user()->name_kana }}</span>
+            </div>
         </div>
 
-        <div class="d-flex mb-3">
-            <a href="{{ route('product.create') }}" class="btn btn-success mb-3">新規登録</a>
+        <div class="row mb-3">
+            <div class="col-12 text-end">
+                <a href="{{ route('product.create') }}" class="btn btn-primary">
+                    新規登録
+                </a>
+            </div>
         </div>
 
-        <h2>＜出品商品＞</h2>
+
+
+        <h3>＜出品商品＞</h3>
         
         <table class="table table-bordered">
             <thead> 
@@ -40,7 +61,7 @@
                     <td>{{ $product->price }}</td>
                     <td>
                         <div class="d-flex gap-2">
-                            <a href="{{ route('mypage.products.show', $product->id) }}" class="btn btn-primary" style="white-space: nowrap;">詳細</a>
+                            <a href="{{ route('mypage.products.show', $product->id) }}" class="btn btn-success" style="white-space: nowrap;">詳細</a>
                         </div>
                     </td>
                 </tr>
@@ -52,7 +73,7 @@
             </tbody>
         </table>
 
-        <h2>＜購入した商品＞</h2>
+        <h3>＜購入した商品＞</h3>
         
         <table class="table table-bordered">
             <thead> 
@@ -70,11 +91,6 @@
                     <td>{{ $sale->product->description }}</td>
                     <td>{{ $sale->product->price }}</td>
                     <td>{{ $sale->quantity }}</td>
-                    <td>
-                        <div class="d-flex gap-2">
-                            <a href="{{ route('exhibit.product.detail', $sale->product->id) }}" class="btn btn-primary" style="white-space: nowrap;">詳細</a>
-                        </div>
-                    </td>
                 </tr>
                 @empty
                 <tr>

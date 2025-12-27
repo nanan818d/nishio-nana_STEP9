@@ -7,12 +7,20 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title',config('app.name', 'CyTech EC'))</title>
 
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     <!-- Bootstrap CSS (CDN) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CDNから読み込む例 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
 
     <!-- フォントなど（必要なら） -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
+    
+
+
 </head>
 
 <body>
@@ -36,7 +44,7 @@
                             <span class="white-space-nowrap">ログインユーザー: {{ Auth::user()->name }}</span>
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-inline">
                                 @csrf
-                                <button type="submit" class="btn btn-outline-danger btn-sm">ログアウト</button>
+                                <button type="submit" class="btn btn-danger btn-sm">ログアウト</button>
                             </form>
                         </div>
                     @endauth
@@ -54,7 +62,7 @@
                 </div>
             @endif
 
-            <div class="col-8">
+            <div class="col-10">
                 @yield('content')
             </div>
         </div>

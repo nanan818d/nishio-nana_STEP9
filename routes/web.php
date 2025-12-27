@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\LikeController;
+use App\Http\Controllers\PurchaseController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,13 +19,20 @@ Route::get('/home', [ProductController::class, 'index'])->name('product.index')-
 //商品詳細画面表示（購入用詳細）
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('product.show')->middleware('auth');
 
-//購入
-Route::middleware('auth')->group(function ()
-    {
-        Route::get('/purchase/{id}/confirm', [PurchaseController::class, 'confirm'])->name('purchase.confirm');
-        Route::post('/purchase/{id}', [PurchaseController::class, 'store'])->name('purchase.store');
-    });
+//いいね機能 即時反映版
+Route::middleware('auth')->group(function () {
+    Route::post('/products/{product}/like', [LikeController::class, 'like'])->name('product.like');
+    Route::post('/products/{product}/unlike', [LikeController::class, 'unlike'])->name('product.unlike');
+});
 
+
+
+
+// 購入確認画面
+Route::get('/purchase/{id}', [PurchaseController::class, 'show'])->name('purchase.show')->middleware('auth');
+
+// 購入処理（API）
+Route::post('/purchase/{id}', [PurchaseController::class, 'purchase'])->name('purchase.store')->middleware('auth');
 
 
 
@@ -33,6 +42,9 @@ Route::get('/mypage', [ProductController::class, 'mypage'])->name('mypage');
 //問い合わせフォームの表示
 Route::get('/contact', [ContactController::class, 'showForm'])->name('contact');
 
+//問い合わせフォーム送信
+Route::post('/contact',[ContactController::class,'submitForm'])->name('contact.submit');
+
 //出品商品詳細画面表示
 Route::get('/mypage/products/{id}', [ProductController::class, 'mypageShow'])->name('mypage.products.show');
 
@@ -41,6 +53,10 @@ Route::get('/mypage/products/edit/{id}', [ProductController::class, 'mypageEdit'
 
 //出品商品削除
 Route::delete('/mypage/products/{id}', [ProductController::class, 'destroy'])->name('mypage.products.destroy');
+
+//出品商品編集処理
+Route::put('/mypage/products/update/{id}', [ProductController::class, 'mypageUpdate'])->name('mypage.products.update');
+
 
 
 //検索処理
@@ -58,7 +74,7 @@ Route::post('/product/store', [ProductController::class, 'store'])->name('store'
 
 
 //アカウント編集画面表示
-Route::get('/user/edit', [UserController::class, 'user_edit'])->name('user_edit')->middleware('auth');
+Route::get('/user/edit', [UserController::class, 'userEdit'])->name('user_edit')->middleware('auth');
 //アカウント編集処理
-Route::put('/user/update', [UserController::class, 'user_update'])->name('user_update')->middleware('auth');
+Route::put('/user/update', [UserController::class, 'userUpdate'])->name('user_update')->middleware('auth');
 

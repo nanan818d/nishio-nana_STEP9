@@ -40,8 +40,14 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        // Sanctumを使用したAPI認証の設定(ここを追加)
+        'api' => [
+            'driver' => 'sanctum',
+            'provider' => 'users',
+        ],
     ],
 
+    
     /*
     |--------------------------------------------------------------------------
     | User Providers
