@@ -25,14 +25,6 @@ class UserController extends Controller
     public function userUpdate(UpdateUserRequest $request) //user_updateという関数 上記のUpdateUserRequestの条件を使用
     {
         $user = Auth::user();
-    
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'name_kanji' => 'nullable|string|max:255',
-            'name_kana' => 'nullable|string|max:255',
-        ]);
-
         $user->update($request->only('name','email','name_kanji','name_kana'));
 
         return redirect()->route('mypage')->with('success', 'アカウント情報を更新しました。');
