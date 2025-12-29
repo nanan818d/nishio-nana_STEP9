@@ -28,48 +28,42 @@ class ProductController extends Controller
     // 検索処理
     public function search(Request $request)
     {
-        $query = Product::query();
-
-
-    $userId = Auth::id();        
-    // ログインユーザー以外の商品を対象にする
-    $query = Product::where('user_id', '!=', $userId);
+        $userId = Auth::id();        
+        // ログインユーザー以外の商品を対象にする
+        $query = Product::where('user_id', '!=', $userId);
 
         // 商品名検索（部分一致）
-    if (!empty($request->product_name)) {
-        $query->where('product_name', 'LIKE', '%' . $request->product_name . '%');
+        if (!empty($request->product_name)) {
+            $query->where('product_name', 'LIKE', '%' . $request->product_name . '%');
+        }
+
+        // 最低価格
+        if (!empty($request->min_price)) {
+            $query->where('price', '>=', $request->min_price);
+        }
+
+        // 最高価格
+        if (!empty($request->max_price)) {
+            $query->where('price', '<=', $request->max_price);
+        }
+
+        // 検索結果取得
+        $products = $query->get();
+
+        return view('product_index', compact('products'))->with('success', '検索結果を表示しました。');
     }
-
-    // 最低価格
-    if (!empty($request->min_price)) {
-        $query->where('price', '>=', $request->min_price);
-    }
-
-    // 最高価格
-    if (!empty($request->max_price)) {
-        $query->where('price', '<=', $request->max_price);
-    }
-
-    // 検索結果取得
-    $products = $query->get();
-
-    return view('product_index', compact('products'))->with('success', '検索結果を表示しました。');
-    }
-
 
 
     //商品詳細画面を表示（購入用）
     public function show($id)
     {
         // 指定されたIDの商品と登録者の情報を取得
-        $product = product::with('user')->findOrFail($id); //詳細画面は１つの商品を示すので$product(単数形)
-        return view('product_detail', compact('product'));
+        $product = Product::with(['user', 'company', 'likes'])->findOrFail($id); //詳細画面は１つの商品を示すので$product(単数形)
     
         //会社名取得
-        $product = Product::with('company','likes')->findOrFail($id); // リレーションもロード
         $company = $product->company;
     
-        return view('products.show', compact('product', 'company'));
+        return view('product_detail', compact('product', 'company'));
     }
 
 
